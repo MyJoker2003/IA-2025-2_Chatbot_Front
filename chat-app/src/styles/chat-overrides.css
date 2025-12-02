@@ -1,0 +1,50 @@
+/* Override Chatscope default blue styles with our Emerald green */
+
+/* Outgoing message bubbles */
+.cs-message--outgoing .cs-message__content {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    border-top-right-radius: 0 !important;
+}
+
+/* Incoming message bubbles */
+.cs-message--incoming .cs-message__content {
+    background-color: #f1f5f9 !important;
+    /* Slate 100 */
+    color: var(--text-primary) !important;
+    border-top-left-radius: 0 !important;
+}
+
+/* Send button */
+.cs-button--send {
+    color: var(--primary-color) !important;
+}
+
+.cs-button--send:hover {
+    color: var(--primary-hover) !important;
+}
+
+/* Input area focus */
+.cs-message-input__content-editor-wrapper {
+    border-color: transparent !important;
+}
+
+.cs-message-input--focused .cs-message-input__content-editor-wrapper {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2) !important;
+    /* Emerald ring */
+}
+
+/* Typing indicator */
+.cs-typing-indicator__dot {
+    background-color: var(--primary-color) !important;
+}
+
+/* Sidebar active state overrides if needed (though we built custom sidebar) */
+/* General font override to match app */
+.cs-main-container,
+.cs-chat-container,
+.cs-message-list,
+.cs-message-input {
+    font-family: var(--font-family) !important;
+}

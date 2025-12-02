@@ -1,0 +1,82 @@
+/* App specific styles if needed, otherwise keep clean */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background-color: var(--bg-color);
+}
+
+.app-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.sidebar-container {
+  width: 300px;
+  max-width: 300px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--chat-bg);
+  position: relative;
+  transition: width 0.3s ease;
+}
+
+.sidebar-container.collapsed {
+  width: 60px;
+  max-width: 60px;
+}
+
+@media (max-width: 768px) {
+  .sidebar-container {
+    position: absolute;
+    height: 100%;
+    z-index: 10;
+    transform: translateX(-100%);
+  }
+
+  .sidebar-container.open {
+    transform: translateX(0);
+  }
+}
+
+.no-chat-selected {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.start-chat-button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 1rem;
+}
+
+.start-chat-button:hover {
+  background-color: var(--primary-hover);
+}
+
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* Critical for preventing flex child from overflowing */
+  overflow: hidden;
+  position: relative;
+  background-color: var(--chat-bg);
+}
